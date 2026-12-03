@@ -55,42 +55,75 @@ CareerCompassAI/
 ├── templates/              # Jinja2 HTML views
 ├── static/                 # Stylesheets, client-side JS modules & UI assets
 └── instance/               # Local SQLite database instance
+```
 
-🚀 Getting Started
-Prerequisites
-Python 3.10 or higher
+---
 
-A free Google Gemini API Key from Google AI Studio
+## 🚀 Getting Started
 
-Local Installation
-Clone the repository
+### Prerequisites
+* Python `3.10` or higher
+* A free **Google Gemini API Key** from [Google AI Studio](https://aistudio.google.com/)
 
-Bash
-git clone [https://github.com/AyanKhanBuilds/CareerCompassAI.git](https://github.com/AyanKhanBuilds/CareerCompassAI.git)
-cd CareerCompassAI
-Create and activate a virtual environment
+### Local Installation
 
-Bash
-python -m venv .venv
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/AyanKhanBuilds/CareerCompassAI.git
+   cd CareerCompassAI
+   ```
 
-# Windows
-.venv\Scripts\activate
+2. **Create and activate a virtual environment**
+   ```bash
+   python -m venv .venv
 
-# macOS / Linux
-source .venv/bin/activate
-Install dependencies
+   # Windows
+   .venv\Scripts\activate
 
-Bash
-pip install -r requirements.txt
-Configure environment variables
+   # macOS / Linux
+   source .venv/bin/activate
+   ```
 
-Create a .env file in the root directory and add your keys:
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Code snippet
-SECRET_KEY=your_flask_secret_key
-GEMINI_API_KEY=your_google_gemini_api_key
-Run the server
+4. **Configure environment variables**  
+   Create a `.env` file in the root directory and add your keys:
+   ```env
+   SECRET_KEY=your_flask_secret_key
+   GEMINI_API_KEY=your_google_gemini_api_key
+   ```
 
-Bash
-python app.py
-Navigate to http://127.0.0.1:5000 in your browser.
+5. **Run the server**
+   ```bash
+   python app.py
+   ```
+   Navigate to `[http://127.0.0.1:5000](http://127.0.0.1:5000)` in your browser.
+
+---
+
+## 🛣️ Roadmap
+
+- [x] Modular Flask backend & SQLite database integration
+- [x] AI-powered PDF resume parsing and ATS scoring via Gemini API
+- [x] Role-adaptive learning roadmaps & skill gap detection
+- [x] Randomized mock interview question bank
+- [ ] Live external Job API integration (JSearch / Adzuna)
+- [ ] Cloud deployment on Render with persistent storage
+
+---
+
+## 👨‍💻 Author
+
+**Ayan Khan**  
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin&logoColor=white)]([https://www.linkedin.com/in/ayan-khan-41b849375//)
+
+
+---
+
+<div align="center">
+  <sub>If you found this project helpful, consider giving it a ⭐ on GitHub!</sub>
+</div>
