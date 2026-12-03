@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Animated Background Layer -->
+<div class="position-fixed w-100 h-100 overflow-hidden" style="z-index: -1; top: 0; left: 0; pointer-events: none; opacity: 0.4;">
+    <i class="bi bi-github text-muted fs-1 bg-floating-icon" style="position: absolute; top: 15%; left: 15%;"></i>
+    <i class="bi bi-database text-muted fs-1 bg-floating-icon" style="position: absolute; top: 10%; right: 20%;"></i>
+    <i class="bi bi-filetype-html text-muted fs-1 bg-floating-icon" style="position: absolute; bottom: 25%; left: 10%;"></i>
+    <i class="bi bi-filetype-py text-muted fs-1 bg-floating-icon" style="position: absolute; top: 45%; left: 5%;"></i>
+    <i class="bi bi-code-slash text-muted fs-1 bg-floating-icon" style="position: absolute; bottom: 30%; right: 15%;"></i>
+    <i class="bi bi-cpu text-muted fs-1 bg-floating-icon" style="position: absolute; top: 50%; right: 5%;"></i>
+    <i class="bi bi-cloud text-muted fs-1 bg-floating-icon" style="position: absolute; bottom: 15%; right: 35%;"></i>
+    <i class="bi bi-terminal text-muted fs-1 bg-floating-icon" style="position: absolute; top: 75%; left: 25%;"></i>
+</div>
+
+<!-- Main Signup Content -->
+<div class="container py-5 my-4 position-relative">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="auth-card card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold">Create an account</h3>
+                    <p class="text-muted fs-7">Start your data-driven career journey today</p>
+                </div>
+
+                <form method="POST" action="/signup">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold fs-7 text-secondary">Full Name</label>
+                        <input type="text" name="name" class="form-control form-control-custom" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold fs-7 text-secondary">Email Address</label>
+                        <input type="email" name="email" class="form-control form-control-custom" placeholder="name@university.edu" required>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-6 mb-3 mb-sm-0">
+                            <label class="form-label fw-semibold fs-7 text-secondary">Password</label>
+                            <input type="password" name="password" class="form-control form-control-custom" placeholder="••••••••" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold fs-7 text-secondary">Confirm Password</label>
+                            <input type="password" name="confirm_password" class="form-control form-control-custom" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-4 rounded-pill fw-semibold py-2">
+                        Create Account
+                    </button>
+
+                    <div class="text-center fs-7 text-muted border-top pt-3">
+                        Already have an account? <a href="/login" class="text-primary fw-semibold text-decoration-none">Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

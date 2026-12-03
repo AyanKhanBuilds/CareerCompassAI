@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Career Bookmarks</h2>
+            <p class="text-muted fs-7">Manage your saved prep materials and videos</p>
+        </div>
+        <i class="bi bi-bookmark-star text-warning fs-1"></i>
+    </div>
+
+    <div class="row">
+        <!-- Add New Bookmark Section -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold mb-3">Save a Resource</h5>
+                <!-- Added method and action to the form -->
+                <form method="POST" action="/bookmarks">
+                    <div class="mb-3">
+                        <label class="form-label fs-7 fw-semibold text-secondary">Resource Title</label>
+                        <!-- Added name="title" and required -->
+                        <input type="text" name="title" class="form-control" placeholder="e.g., Python Tutorial"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fs-7 fw-semibold text-secondary">URL / Link</label>
+                        <!-- Added name="url" and required -->
+                        <input type="url" name="url" class="form-control" placeholder="https://..." required>
+                    </div>
+                    <!-- Changed type="button" to type="submit" -->
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill fw-semibold py-2">Save Link</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Saved Links List -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="list-group list-group-flush">
+                    {% if links %}
+                    {% for link in links %}
+                    <div class="list-group-item p-4 d-flex justify-content-between align-items-center transition-hover">
+                        <div>
+                            <span class="badge bg-light text-dark border mb-2 fs-8">{{ link.type }}</span>
+                            <h6 class="fw-bold mb-1">{{ link.title }}</h6>
+                            <a href="{{ link.url }}" class="text-primary text-decoration-none fs-7" target="_blank">View
+                                Resource <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                        </div>
+                        <!-- Wrapped the remove button in a POST form pointing to the delete route -->
+                        <form method="POST" action="/delete_bookmark/{{ link.id }}" class="m-0">
+                            <button type="submit"
+                                class="btn btn-sm btn-outline-danger rounded-pill px-3 fs-7">Remove</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="p-5 text-center text-muted">
+                        <i class="bi bi-bookmark-x fs-1 mb-3 text-secondary opacity-50"></i>
+                        <h5>No bookmarks yet</h5>
+                        <p class="fs-7">Save your first resource using the form.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Saved Links List -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="list-group list-group-flush">
+                    {% for link in links %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

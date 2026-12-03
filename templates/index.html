@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Full Width Hero Wrapper -->
+<div class="hero-wrapper mx-negative"> 
+    
+    <!-- Animated Background Icons -->
+    <div class="icon-track-container">
+        <!-- Top Row moving Left -->
+        <div class="icon-track track-1">
+            <i class="bi bi-filetype-py"></i>
+            <i class="bi bi-bootstrap"></i>
+            <i class="bi bi-github"></i>
+            <i class="bi bi-database"></i>
+            <i class="bi bi-filetype-html"></i>
+            <i class="bi bi-filetype-css"></i>
+            <i class="bi bi-filetype-py"></i>
+            <i class="bi bi-bootstrap"></i>
+            <i class="bi bi-github"></i>
+            <i class="bi bi-database"></i>
+            <i class="bi bi-filetype-html"></i>
+            <i class="bi bi-filetype-css"></i>
+        </div>
+
+        <!-- Middle Row moving Right -->
+        <div class="icon-track track-2">
+            <i class="bi bi-code-slash"></i>
+            <i class="bi bi-terminal"></i>
+            <i class="bi bi-cpu"></i>
+            <i class="bi bi-braces"></i>
+            <i class="bi bi-cloud-arrow-up"></i>
+            <i class="bi bi-layout-text-window"></i>
+            <i class="bi bi-code-slash"></i>
+            <i class="bi bi-terminal"></i>
+            <i class="bi bi-cpu"></i>
+            <i class="bi bi-braces"></i>
+            <i class="bi bi-cloud-arrow-up"></i>
+            <i class="bi bi-layout-text-window"></i>
+        </div>
+        
+        <!-- Bottom Row moving Left -->
+        <div class="icon-track track-3">
+            <i class="bi bi-git"></i>
+            <i class="bi bi-bug"></i>
+            <i class="bi bi-display"></i>
+            <i class="bi bi-server"></i>
+            <i class="bi bi-shield-lock"></i>
+            <i class="bi bi-laptop"></i>
+            <i class="bi bi-git"></i>
+            <i class="bi bi-bug"></i>
+            <i class="bi bi-display"></i>
+            <i class="bi bi-server"></i>
+            <i class="bi bi-shield-lock"></i>
+            <i class="bi bi-laptop"></i>
+        </div>
+    </div>
+
+    <!-- Foreground Content -->
+    <div class="container relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center hero-content shadow-sm border border-light">
+                <div class="hero-badge mb-3 bg-white">
+                    <i class="bi bi-person-workspace text-primary"></i> Platform Access
+                </div>
+                <h1 class="display-4 fw-bold text-dark tracking-tight mb-3">
+                    Navigate your career with data precision.
+                </h1>
+                <p class="lead text-muted mb-4 fs-5 px-lg-4">
+                    Sign in to get real-time insights on skill gaps, resume readiness, and tailored career pathways designed to land your target roles.
+                </p>
+                
+                <!-- Direct Login Form -->
+                <form method="POST" action="/login" class="mx-auto" style="max-width: 320px;">
+                    <div class="d-flex flex-column gap-3">
+                        <input type="email" name="email" class="form-control form-control-custom" placeholder="student@gmail.com" required>
+                        <input type="password" name="password" class="form-control form-control-custom" placeholder="Password" required>
+                        <button type="submit" class="btn btn-dark fw-semibold py-2 rounded-3 w-100">Sign In</button>
+                    </div>
+                    
+                    <!-- Sign Up Prompt -->
+                    <p class="text-muted fs-7 mt-4 mb-0">
+                        Don't have an account? <a href="/signup" class="text-primary fw-semibold text-decoration-none">Sign up</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feature Section -->
+<div class="container py-5">
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="mb-3 text-primary fs-3">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h5 class="fw-bold">Skill Gap Analysis</h5>
+                <p class="text-muted fs-7 mb-0">Identify missing market skills based on real-time industry requirement scans.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="mb-3 text-primary fs-3">
+                    <i class="bi bi-file-earmark-person"></i>
+                </div>
+                <h5 class="fw-bold">Resume Optimizer</h5>
+                <p class="text-muted fs-7 mb-0">Benchmark your resume score against ATS systems and hiring manager criteria.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <div class="mb-3 text-primary fs-3">
+                    <i class="bi bi-compass"></i>
+                </div>
+                <h5 class="fw-bold">Pathway Builder</h5>
+                <p class="text-muted fs-7 mb-0">Step-by-step roadmap tailored to your specific background and target job titles.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

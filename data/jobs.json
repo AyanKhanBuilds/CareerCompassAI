@@ -1,0 +1,47 @@
+[
+    {
+        "title": "Frontend Developer",
+        "company": "TechNova Solutions",
+        "location": "Remote",
+        "description": "Looking for a developer skilled in HTML, CSS, JavaScript, and modern UI/UX principles.",
+        "match": "95",
+        "icon": "bi-laptop",
+        "role": "Software Engineer"
+    },
+    {
+        "title": "Backend Python Engineer",
+        "company": "ServerSync",
+        "location": "Pune",
+        "description": "Build robust APIs using Flask and manage SQLite/PostgreSQL databases.",
+        "match": "88",
+        "icon": "bi-server",
+        "role": "Software Engineer"
+    },
+    {
+        "title": "Data Analyst Intern",
+        "company": "DataSphere",
+        "location": "Mumbai",
+        "description": "Entry-level position requiring knowledge of Python, Pandas, and basic statistical analysis.",
+        "match": "92",
+        "icon": "bi-database",
+        "role": "Data Scientist"
+    },
+    {
+        "title": "Machine Learning Engineer",
+        "company": "AI Core",
+        "location": "Remote",
+        "description": "Develop predictive models and integrate LLMs into SaaS platforms.",
+        "match": "85",
+        "icon": "bi-robot",
+        "role": "Data Scientist"
+    },
+    {
+        "title": "Cybersecurity Analyst",
+        "company": "SecureNet",
+        "location": "Bangalore",
+        "description": "Monitor network traffic, mitigate vulnerabilities, and run penetration tests.",
+        "match": "90",
+        "icon": "bi-shield-lock",
+        "role": "Cybersecurity Engineer"
+    }
+]

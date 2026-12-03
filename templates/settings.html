@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <div class="mb-5">
+                <h2 class="fw-bold">Account Settings</h2>
+                <p class="text-muted">Manage your security, notifications, and data preferences.</p>
+            </div>
+
+            <form action="/settings" method="POST">
+                
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h5 class="fw-bold mb-4"><i class="bi bi-shield-lock text-primary me-2"></i> Security</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-semibold">Current Password</label>
+                            <input type="password" class="form-control bg-light border-0" placeholder="Enter current password" name="current_password">
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-semibold">New Password</label>
+                                <input type="password" class="form-control bg-light border-0" placeholder="Create new password" name="new_password">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-semibold">Confirm New Password</label>
+                                <input type="password" class="form-control bg-light border-0" placeholder="Confirm new password" name="confirm_password">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h5 class="fw-bold mb-4"><i class="bi bi-bell text-primary me-2"></i> Email Notifications</h5>
+                        
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-3">
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Job Recommendations</h6>
+                                    <small class="text-muted">Get weekly emails with jobs matching your skills.</small>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input fs-5" type="checkbox" role="switch" checked name="notif_jobs">
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-3">
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Roadmap Reminders</h6>
+                                    <small class="text-muted">Receive nudges to complete your pending modules.</small>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input fs-5" type="checkbox" role="switch" checked name="notif_roadmap">
+                                </div>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 py-3">
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Platform Updates</h6>
+                                    <small class="text-muted">News about new AI features and beta programs.</small>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input fs-5" type="checkbox" role="switch" name="notif_updates">
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mb-5">
+                    <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill fw-semibold shadow-sm">Save Settings</button>
+                </div>
+            </form>
+
+            <div class="card border border-danger border-opacity-25 shadow-sm rounded-4 mt-5">
+                <div class="card-body p-4 p-md-5 bg-danger bg-opacity-10 rounded-4">
+                    <h5 class="fw-bold text-danger mb-3"><i class="bi bi-exclamation-triangle-fill me-2"></i> Danger Zone</h5>
+                    <p class="text-dark small mb-4">Once you delete your account, there is no going back. Please be certain. All your resume data, interview history, and learning progress will be permanently erased.</p>
+                    <button type="button" class="btn btn-outline-danger fw-semibold rounded-3">Delete Account</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

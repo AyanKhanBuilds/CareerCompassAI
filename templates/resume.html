@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Custom Minimalist Upload Zone */
+    .upload-zone {
+        border: 2px dashed #cbd5e1;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background-color: #f8fafc;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+        border-color: #0d6efd;
+        background-color: #eff6ff;
+    }
+    
+    /* Subtle Animations */
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    }
+    .icon-bounce-hover:hover .bi-cloud-arrow-up {
+        animation: bounceIcon 1s infinite;
+    }
+    
+    @keyframes bounceIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+</style>
+
+<div class="container py-5">
+    
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-6 fw-bold text-dark mb-3">Resume AI Parser</h1>
+            <p class="lead text-muted">Upload your resume to get instant, AI-driven feedback tailored to your target role.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7 mx-auto">
+            
+            <!-- Upload Card -->
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-5">
+                    
+                    <form action="/resume" method="POST" enctype="multipart/form-data" id="resumeForm">
+                        
+                        <!-- Target Role Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-muted small text-uppercase mb-2">Target Role (Optional)</label>
+                            <select name="target_role" class="form-select form-select-lg bg-light border-0 shadow-none rounded-3">
+                                <option value="general" selected>General Analysis</option>
+                                <option value="ui_ux">UI/UX Designer</option>
+                                <option value="web_dev">Web Developer</option>
+                                <option value="python_dev">Python Developer</option>
+                                <option value="data_science">Data Scientist</option>
+                                <option value="cybersecurity">Cybersecurity Analyst</option>
+                            </select>
+                        </div>
+
+                        <!-- Drag and Drop Zone -->
+                        <div class="upload-zone rounded-4 p-5 text-center mb-4 icon-bounce-hover" id="dropZone" onclick="document.getElementById('resumeFile').click()">
+                            <i class="bi bi-cloud-arrow-up display-4 text-primary mb-3 d-block"></i>
+                            <h5 class="fw-bold text-dark mb-2">Click to upload or drag and drop</h5>
+                            <p class="text-muted small mb-0">PDF, DOCX, or TXT (Max. 5MB)</p>
+                            <!-- Hidden File Input -->
+                            <input type="file" name="resume_file" id="resumeFile" class="d-none" accept=".pdf,.doc,.docx,.txt" required onchange="updateFileName(this)">
+                        </div>
+
+                        <!-- Selected File Display -->
+                        <div id="fileNameDisplay" class="alert alert-light border-0 text-center d-none mb-4 rounded-3 text-primary fw-semibold">
+                            <!-- File name will appear here via JavaScript -->
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm py-3 hover-lift">
+                            Analyze Resume
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Trust Indicators / Info -->
+            <div class="text-center mt-4">
+                <p class="text-muted small"><i class="bi bi-shield-check text-success me-1"></i> Your data is secure and never shared with third parties.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Tiny script to handle file selection UI -->
+<script>
+    function updateFileName(input) {
+        const display = document.getElementById('fileNameDisplay');
+        const dropZone = document.getElementById('dropZone');
+        if (input.files && input.files.length > 0) {
+            display.textContent = 'Selected: ' + input.files[0].name;
+            display.classList.remove('d-none');
+            dropZone.style.borderColor = '#0d6efd';
+            dropZone.style.backgroundColor = '#eff6ff';
+        } else {
+            display.classList.add('d-none');
+            dropZone.style.borderColor = '#cbd5e1';
+            dropZone.style.backgroundColor = '#f8fafc';
+        }
+    }
+</script>
+{% endblock %}

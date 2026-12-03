@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Subtle Animations matching our UI */
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    }
+</style>
+
+<div class="container py-5">
+    
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-6 fw-bold text-dark mb-3">Skill Gap Analyzer</h1>
+            <p class="lead text-muted">Discover what skills you need to bridge the gap between your current profile and your dream role.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            
+            <!-- Input Form Card -->
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-5">
+                    
+                    <!-- Form pointing to your /skills route -->
+                    <form action="/skills" method="POST" id="skillsForm">
+                        
+                        <!-- CGPA Input -->
+                        <div class="mb-4">
+                            <label for="cgpa" class="form-label fw-semibold text-muted small text-uppercase mb-2">Current CGPA</label>
+                            <input type="number" step="0.01" min="0" max="10" class="form-control form-control-lg bg-light border-0 shadow-none rounded-3" id="cgpa" name="cgpa" placeholder="e.g. 8.5" required>
+                        </div>
+
+                        <!-- Target Role Selection -->
+                        <div class="mb-5">
+                            <label for="role" class="form-label fw-semibold text-muted small text-uppercase mb-2">Target Role</label>
+                            <select name="role" id="role" class="form-select form-select-lg bg-light border-0 shadow-none rounded-3" required>
+                                <option value="" disabled selected>Select a role...</option>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="UI/UX Designer">UI/UX Designer</option>
+                                <option value="Data Scientist">Data Scientist</option>
+                                <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm py-3 hover-lift">
+                            Analyze My Skills
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- DYNAMIC RESULTS BLOCK (Only shows on POST) -->
+            <!-- ========================================== -->
+            {% if results %}
+            <div class="card shadow-lg border-0 rounded-4 mt-5">
+                <div class="card-body p-5">
+                    
+                    <!-- Score Header -->
+                    <div class="text-center mb-5">
+                        <h3 class="fw-bold text-dark">Analysis for {{ results.role }}</h3>
+                        <p class="text-muted">Based on your CGPA of {{ results.cgpa }} and role requirements.</p>
+                        
+                        <h1 class="display-1 fw-bolder text-primary mt-3">{{ results.match_score }}<span class="fs-3">%</span></h1>
+                        <p class="fw-semibold text-uppercase tracking-wider">Estimated Match Score</p>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress mt-3 rounded-pill" style="height: 12px; max-width: 400px; margin: 0 auto;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ results.match_score }}%" aria-valuenow="{{ results.match_score }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+
+                    <hr class="mb-5 border-light">
+
+                    <!-- Skills Breakdown -->
+                    <div class="row g-4">
+                        <!-- Current Skills -->
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-4 h-100">
+                                <h5 class="fw-bold mb-4"><i class="bi bi-check-circle-fill text-success me-2"></i> Foundation Skills</h5>
+                                <ul class="list-unstyled mb-0">
+                                    {% for skill in results.current_skills %}
+                                        <li class="mb-3 d-flex align-items-center">
+                                            <i class="bi bi-arrow-right-short text-success fs-4 me-1"></i>
+                                            <span class="fs-6">{{ skill }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Missing Skills -->
+                        <div class="col-md-6">
+                            <div class="p-4 bg-light rounded-4 h-100">
+                                <h5 class="fw-bold mb-4"><i class="bi bi-exclamation-circle-fill text-warning me-2"></i> Target Skills to Acquire</h5>
+                                <ul class="list-unstyled mb-0">
+                                    {% for skill in results.missing_skills %}
+                                        <li class="mb-3 d-flex align-items-center">
+                                            <i class="bi bi-arrow-right-short text-warning fs-4 me-1"></i>
+                                            <span class="fs-6">{{ skill }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            {% endif %}
+            <!-- ========================================== -->
+
+            <!-- Flash Messages Area (to display the backend results) -->
+            <div class="mt-4">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

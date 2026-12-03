@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-5 fw-bold text-dark mb-3">Mock Interview Engine</h1>
+            <p class="lead text-muted">Refine your communication skills in a distraction-free environment.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            
+            <!-- Settings Control Panel -->
+            <div class="card shadow-sm border-0 rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <form action="/interview" method="GET" class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold text-muted small text-uppercase mb-2">Category</label>
+                            <select name="category" class="form-select bg-light border-0">
+                                {% for cat in categories %}
+                                <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold text-muted small text-uppercase mb-2">Difficulty</label>
+                            <select name="difficulty" class="form-select bg-light border-0">
+                                {% for diff in difficulties %}
+                                <option value="{{ diff }}" {% if diff == selected_difficulty %}selected{% endif %}>{{ diff }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-outline-primary w-100 fw-semibold">Load</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- The Question Card -->
+            <div class="card shadow-sm border-0 rounded-4 mb-4">
+                <div class="card-body p-5">
+                    <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill">Active Question</span>
+                    <h3 class="fw-bold text-dark lh-base">{{ question }}</h3>
+                </div>
+            </div>
+
+            <!-- The Answer Form -->
+            <form action="/interview" method="POST">
+                <!-- Hidden input to track the question -->
+                <input type="hidden" name="asked_question" value="{{ question }}">
+                
+                <div class="form-floating mb-4 shadow-sm rounded-4">
+                    <textarea class="form-control border-0 rounded-4" name="answer" placeholder="Construct your response..." id="answerArea" style="height: 180px; resize: none;" required></textarea>
+                    <label for="answerArea" class="text-muted">Type your response here...</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm py-3">Submit for AI Analysis</button>
+            </form>
+
+            <!-- The AI Feedback Section -->
+            {% if feedback %}
+            <div class="card border-0 bg-light rounded-4 mt-5 p-4 p-md-5 shadow-sm">
+                <div class="d-flex align-items-center mb-4">
+                    <!-- Bootstrap Icon for the AI -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-robot text-primary me-3" viewBox="0 0 16 16">
+                      <path d="M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5ZM3 8.062C3 6.76 4.235 5.765 5.53 5.889a28.02 28.02 0 0 1 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a1.736 1.736 0 0 1-.956 1.523l-.27.135A4.35 4.35 0 0 0 10.5 12.5H5.5a4.35 4.35 0 0 0-1.274-1.624l-.27-.135A1.736 1.736 0 0 1 3 9.219V8.062Zm1.5-.062a.5.5 0 0 0-.5.5v1.157a.736.736 0 0 0 .406.646l.27.135a5.36 5.36 0 0 1 1.576 2.062h2.496a5.36 5.36 0 0 1 1.576-2.062l.27-.135a.736.736 0 0 0 .406-.646V8.5a.5.5 0 0 0-.5-.5h-6Z"/>
+                      <path d="M12.5 4a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5ZM3.5 4a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5ZM8 1a.5.5 0 0 1 .5.5V2a.5.5 0 0 1-1 0v-.5A.5.5 0 0 1 8 1Z"/>
+                      <path d="M8 2.5a2.5 2.5 0 0 1 2.5 2.5v.5a.5.5 0 0 1-1 0v-.5a1.5 1.5 0 1 0-3 0v.5a.5.5 0 0 1-1 0v-.5A2.5 2.5 0 0 1 8 2.5Z"/>
+                    </svg>
+                    <h4 class="fw-bold text-dark mb-0">Evaluation Results</h4>
+                </div>
+                <p class="text-secondary mb-0" style="white-space: pre-wrap; line-height: 1.8; font-size: 1.05rem;">{{ feedback }}</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

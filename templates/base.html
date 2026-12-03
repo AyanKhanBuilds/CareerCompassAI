@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCompass AI</title>
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Clean, Humanized Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom shadow-sm py-3 mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-body" href="/">
+                <!-- SVG Logo updated to support Dark Mode text -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" height="40" class="me-2">
+                    <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="5"/>
+                    <path d="M50 12 L58 42 L88 50 L58 58 L50 88 L42 58 L12 50 L42 42 Z" fill="#0d6efd"/>
+                    <circle cx="50" cy="50" r="6" fill="currentColor"/>
+                    <!-- fill="currentColor" makes the text adapt to light/dark mode -->
+                    <text x="105" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="currentColor" letter-spacing="-1">
+                        Career<tspan fill="#0d6efd">Compass</tspan>
+                    </text>
+                </svg>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                {% if session.get('user') %}
+                <!-- Links with Jinja2 active state logic -->
+                <a href="/dashboard" class="nav-link-custom fs-7 {% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+                <a href="/roadmap" class="nav-link-custom fs-7 {% if request.path == '/roadmap' %}active{% endif %}">Roadmap</a>
+                <a href="/jobs" class="nav-link-custom fs-7 {% if request.path == '/jobs' %}active{% endif %}">Jobs</a>
+                <a href="/profile" class="nav-link-custom fs-7 {% if request.path == '/profile' %}active{% endif %}">Profile</a>
+                
+                <a href="/logout" class="btn btn-outline-dark btn-sm px-4 py-2 rounded-pill fw-semibold ms-4">Sign Out</a>
+                {% else %}
+                <a href="/signup" class="text-decoration-none text-dark fw-semibold fs-7 me-3">Sign Up</a>
+                <a href="/login" class="btn btn-dark btn-sm px-4 py-2 rounded-pill fw-semibold">Get Started</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Injection -->
+    <main class="flex-grow-1">
+        <div class="container mt-2">
+            <!-- Flash Alert Banners -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show border-0 shadow-sm rounded-4"
+                role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center text-muted small fw-medium">
+            &copy; 2026 CareerCompass AI. Engineered for career growth.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

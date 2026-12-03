@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5 text-center">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="fw-bold">Your Learning Roadmap</h2>
+            <p class="text-muted">A step-by-step guide to acquiring the skills needed to bridge your specific gaps.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            {% if roadmap %}
+            <!-- Overall Progress Widget -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-5 bg-primary text-white">
+                <h5 class="fw-bold mb-3">Overall Progress: {{ roadmap.progress }}</h5>
+                <div class="progress bg-white bg-opacity-25 rounded-pill" style="height: 12px;">
+                    <div class="progress-bar bg-white rounded-pill" role="progressbar" style="width: {{ roadmap.progress }};"></div>
+                </div>
+            </div>
+
+            <!-- Roadmap Modules (Accordion) -->
+            <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden border" id="roadmapAccordion">
+                
+                {% for module in roadmap.modules %}
+                <!-- Dynamic Module -->
+                <div class="accordion-item {% if not loop.last %}border-bottom{% endif %}">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button {% if module.status_text != 'completed' %}collapsed{% endif %} fw-bold {{ module.bg_class }}" type="button" data-bs-toggle="collapse" data-bs-target="#{{ module.id }}">
+                            <i class="bi {{ module.icon }} fs-5 me-3"></i> {{ module.title }}
+                        </button>
+                    </h2>
+                    <div id="{{ module.id }}" class="accordion-collapse collapse {% if module.status_text == 'completed' %}show{% endif %}" data-bs-parent="#roadmapAccordion">
+                        <div class="accordion-body p-4">
+                            <ul class="list-group list-group-flush">
+                                
+                                {% for topic in module.topics %}
+                                <li class="list-group-item d-flex align-items-center border-0 px-0 py-2">
+                                    {% if module.status_text == 'completed' %}
+                                        <input class="form-check-input me-3 fs-5" type="checkbox" checked disabled>
+                                    {% elif module.status_text == 'in-progress' %}
+                                        <input class="form-check-input me-3 fs-5" type="checkbox" disabled>
+                                    {% else %}
+                                        <i class="bi bi-circle me-3 text-muted fs-5"></i>
+                                    {% endif %}
+                                    <span class="{% if module.status_text == 'locked' %}text-muted{% endif %}">{{ topic }}</span>
+                                </li>
+                                {% endfor %}
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+            {% else %}
+            <!-- What shows up if we don't have a roadmap for their role yet -->
+            <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+                <i class="bi bi-map fs-1 text-muted mb-3"></i>
+                <h4 class="fw-bold">Curriculum Generating</h4>
+                <p class="text-muted">We are currently building the ultimate AI-driven roadmap for {{ target }}. Check back shortly!</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

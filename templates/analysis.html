@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Minimalist Animations */
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .icon-spin-hover:hover .bi-gear {
+        animation: spinIcon 2s linear infinite;
+    }
+
+    @keyframes spinIcon {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Score Circle Styling */
+    .score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0 auto;
+        border: 8px solid #f1f5f9;
+        color: #0d6efd;
+        background-color: #fff;
+        box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Good vs Needs Improvement Indicators */
+    .border-left-success {
+        border-left: 4px solid #198754 !important;
+    }
+
+    .border-left-warning {
+        border-left: 4px solid #ffc107 !important;
+    }
+</style>
+
+<!-- ADDED id="resume-report" here -->
+<div class="container py-5" id="resume-report">
+
+    <!-- Page Header & Action Buttons -->
+    <div class="d-flex justify-content-between align-items-end mb-5" data-html2canvas-ignore="true">
+        <div>
+            <a href="/resume" class="text-decoration-none text-muted small mb-2 d-inline-block">
+                <i class="bi bi-arrow-left me-1"></i> Back to Upload
+            </a>
+            <h1 class="display-6 fw-bold text-dark mb-0">AI Resume Analysis</h1>
+        </div>
+        <div>
+            <!-- ADDED onclick="generatePDF()" here -->
+            <button onclick="generatePDF()"
+                class="btn btn-outline-primary rounded-pill px-4 fw-semibold shadow-sm hover-lift me-2">
+                <i class="bi bi-download me-1"></i> Export PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Left Column: Score & High-Level Summary -->
+        <div class="col-lg-4">
+
+            <!-- Overall Score Card -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4 hover-lift text-center">
+                <div class="card-body p-5">
+                    <h5 class="fw-bold text-muted text-uppercase small mb-4">ATS Match Score</h5>
+
+                    <!-- Assuming backend passes a variable like {{ ats_score }}, using 78 as placeholder -->
+                    <div class="score-circle mb-4" style="border-color: #0d6efd;">
+                        78<span style="font-size: 1.2rem;">%</span>
+                    </div>
+
+                    <h4 class="fw-bold text-dark mb-2">Solid Foundation</h4>
+                    <p class="text-muted small mb-0">Your resume formats well, but needs stronger action verbs and
+                        keyword optimization for technical roles.</p>
+                </div>
+            </div>
+
+            <!-- Detected Information Card -->
+            <div class="card border-0 shadow-sm rounded-4 hover-lift">
+                <div class="card-body p-4 icon-spin-hover">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-gear text-secondary fs-4 me-2"></i>
+                        <h6 class="fw-bold text-dark mb-0">Detected Profile</h6>
+                    </div>
+                    <ul class="list-unstyled text-muted small mb-0">
+                        <li class="mb-2"><strong class="text-dark">Target Role:</strong> Frontend & UI/UX Developer</li>
+                        <li class="mb-2"><strong class="text-dark">Experience Level:</strong> Entry/Junior</li>
+                        <li><strong class="text-dark">Core Tech Stack:</strong> HTML, CSS, Tailwind CSS, Python</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Detailed AI Feedback -->
+        <div class="col-lg-8">
+
+            <!-- Section 1: Strengths -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4 border-left-success hover-lift">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success-subtle text-success p-2 rounded-circle me-3">
+                            <i class="bi bi-check-lg fs-5"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-0">What You Did Well</h5>
+                    </div>
+
+                    <!-- Assuming backend loops through {{ strengths }} -->
+                    <ul class="text-secondary mb-0" style="line-height: 1.8;">
+                        <li><strong>Clear Project Highlighting:</strong> Your inclusion of the "Learn AI" blog project
+                            effectively demonstrates practical application of modern web aesthetics.</li>
+                        <li><strong>Clean Formatting:</strong> The document structure is easily scannable, which is
+                            excellent for both human recruiters and ATS software.</li>
+                        <li><strong>Demonstrated Automation Skills:</strong> Highlighting your Python scripting for
+                            media processing adds strong technical depth to your profile.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 2: Areas for Improvement -->
+            <div class="card border-0 shadow-sm rounded-4 mb-4 border-left-warning hover-lift">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-warning-subtle text-warning p-2 rounded-circle me-3">
+                            <i class="bi bi-exclamation-triangle fs-5"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-0">Critical Improvements</h5>
+                    </div>
+
+                    <!-- Assuming backend loops through {{ weaknesses }} -->
+                    <ul class="text-secondary mb-0" style="line-height: 1.8;">
+                        <li><strong>Quantify Your Impact:</strong> Instead of stating you "designed a UI," specify that
+                            you "increased user retention by designing an intuitive UI utilizing Tailwind CSS."</li>
+                        <li><strong>Missing Backend Context:</strong> Since you are targeting web development, consider
+                            adding context about server-side logic or database structuring to complement your HTML/CSS
+                            skills.</li>
+                        <li><strong>Action Verbs:</strong> Replace passive phrases like "was responsible for" with
+                            high-impact verbs such as "Engineered," "Designed," or "Architected."</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3: AI Keyword Recommendations -->
+            <div class="card border-0 shadow-sm rounded-4 hover-lift">
+                <div class="card-body p-4 p-md-5">
+                    <h5 class="fw-bold text-dark mb-4">Recommended Keywords to Add</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <!-- Assuming backend provides {{ missing_keywords }} -->
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-normal">Responsive
+                            Design</span>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-normal">RESTful
+                            APIs</span>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-normal">JavaScript
+                            (ES6+)</span>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-normal">Figma /
+                            Wireframing</span>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-normal">Version Control
+                            (Git)</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- html2pdf Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- The trigger function -->
+<script>
+    function generatePDF() {
+        const element = document.getElementById('resume-report');
+
+        const opt = {
+            margin: 0.5,
+            filename: 'CareerCompass_AI_Analysis.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+{% endblock %}

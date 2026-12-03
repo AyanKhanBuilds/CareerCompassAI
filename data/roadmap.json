@@ -1,0 +1,62 @@
+[
+    {
+        "role": "Data Scientist",
+        "progress": "35%",
+        "modules": [
+            {
+                "id": "mod1",
+                "title": "Module 1: Data Foundations",
+                "status_text": "completed",
+                "icon": "bi-check-circle-fill text-success",
+                "bg_class": "bg-light text-dark",
+                "topics": ["Python Basics & Scripting", "NumPy & Pandas for Data Manipulation", "Statistical Analysis Fundamentals"]
+            },
+            {
+                "id": "mod2",
+                "title": "Module 2: Machine Learning Core",
+                "status_text": "in-progress",
+                "icon": "bi-play-circle-fill text-primary",
+                "bg_class": "bg-light text-dark",
+                "topics": ["Supervised Learning (Regression & Classification)", "Decision Trees & Random Forests", "Model Evaluation & Tuning"]
+            },
+            {
+                "id": "mod3",
+                "title": "Module 3: Advanced AI",
+                "status_text": "locked",
+                "icon": "bi-lock-fill",
+                "bg_class": "bg-light text-muted",
+                "topics": ["Neural Networks & Deep Learning", "Integrating LLM APIs", "Deployment & MLOps basics"]
+            }
+        ]
+    },
+    {
+        "role": "Software Engineer",
+        "progress": "60%",
+        "modules": [
+            {
+                "id": "mod1",
+                "title": "Module 1: Web Fundamentals",
+                "status_text": "completed",
+                "icon": "bi-check-circle-fill text-success",
+                "bg_class": "bg-light text-dark",
+                "topics": ["Semantic HTML5 & Modern CSS3", "Responsive Design (Bootstrap 5)", "JavaScript ES6+ Basics"]
+            },
+            {
+                "id": "mod2",
+                "title": "Module 2: Backend & APIs",
+                "status_text": "completed",
+                "icon": "bi-check-circle-fill text-success",
+                "bg_class": "bg-light text-dark",
+                "topics": ["Python & Flask Framework", "RESTful API Design", "Database Management & SQLite"]
+            },
+            {
+                "id": "mod3",
+                "title": "Module 3: System Architecture",
+                "status_text": "in-progress",
+                "icon": "bi-play-circle-fill text-primary",
+                "bg_class": "bg-light text-dark",
+                "topics": ["Authentication & Security", "Docker & Containerization", "Cloud Deployment Basics"]
+            }
+        ]
+    }
+]
