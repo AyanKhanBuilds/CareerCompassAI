@@ -120,7 +120,7 @@ CareerCompassAI/
 
 **Ayan Khan**  
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayan-khan-41b849375/))
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayan-khan-41b849375/)
 
 
 ---
